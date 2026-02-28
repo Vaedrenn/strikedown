@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://dhkgevwmkcwk7"]
+
+[ext_resource type="Script" uid="uid://j1m0u4oef5s6" path="res://components/card/card_front.gd" id="1_usy33"]
+[ext_resource type="Texture2D" uid="uid://coq3bib4l0qfn" path="res://art/480px-Npc_zoom_3040619000_02.png" id="2_ggn75"]
+[ext_resource type="Script" uid="uid://c535lguvmfhkb" path="res://addons/simple_cards/card/card_layout/card_animation_resource/prebuild_animations/scale_animation.gd" id="2_snqxi"]
+[ext_resource type="PackedScene" uid="uid://dt7po5qaq0qox" path="res://components/card/stat_badge.tscn" id="3_31k1i"]
+
+[sub_resource type="Resource" id="Resource_xi0b1"]
+script = ExtResource("2_snqxi")
+scale_value = Vector2(1.1, 1.1)
+custom_z_index = 100
+metadata/_custom_type_script = "uid://c535lguvmfhkb"
+
+[sub_resource type="Resource" id="Resource_up8wh"]
+script = ExtResource("2_snqxi")
+custom_z_index = -100
+metadata/_custom_type_script = "uid://c535lguvmfhkb"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbf3g"]
+bg_color = Color(1, 0.9766667, 0.9, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.14044741, 0.14044747, 0.14044735, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rnomr"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="CardLayout" type="SubViewportContainer" unique_id=433615012]
+offset_right = 160.0
+offset_bottom = 224.0
+script = ExtResource("1_usy33")
+anim_group_checked = true
+focus_in_animation = SubResource("Resource_xi0b1")
+focus_out_animation = SubResource("Resource_up8wh")
+metadata/is_layout = true
+metadata/layout_id = "card_front"
+metadata/tags = []
+metadata/_custom_type_script = "uid://dm115oleoggyt"
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=2071992279]
+handle_input_locally = false
+size = Vector2i(160, 224)
+render_target_update_mode = 4
+
+[node name="CardColor" type="PanelContainer" parent="SubViewport" unique_id=173553636]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tbf3g")
+
+[node name="Texture" type="TextureRect" parent="SubViewport" unique_id=858589829]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.9779587
+offset_right = 7.9779587
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ggn75")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="SubViewport" unique_id=1998801771]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="UnitStats" type="VBoxContainer" parent="SubViewport/MarginContainer" unique_id=1344168723]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="AttackBadge" parent="SubViewport/MarginContainer/UnitStats" unique_id=1270939020 instance=ExtResource("3_31k1i")]
+layout_mode = 2
+
+[node name="HPBadge" parent="SubViewport/MarginContainer/UnitStats" unique_id=1313799075 instance=ExtResource("3_31k1i")]
+layout_mode = 2
+
+[node name="CostBadge" parent="SubViewport/MarginContainer" unique_id=850210577 instance=ExtResource("3_31k1i")]
+layout_mode = 2
+
+[node name="Border" type="Panel" parent="SubViewport" unique_id=22417003]
+offset_right = 160.0
+offset_bottom = 224.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_rnomr")

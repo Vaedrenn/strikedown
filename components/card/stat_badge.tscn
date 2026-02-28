@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dt7po5qaq0qox"]
+
+[ext_resource type="Script" uid="uid://dcyc4vdd3y7mk" path="res://components/card/stat_badge.gd" id="1_evah6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_evah6"]
+bg_color = Color(0, 0, 0, 0.7647059)
+
+[node name="StatBadge" type="TextureRect" unique_id=1270939020]
+custom_minimum_size = Vector2(30, 30)
+offset_right = 30.0
+offset_bottom = 30.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+script = ExtResource("1_evah6")
+text_color = Color(0.3065942, 0.51685226, 1, 1)
+
+[node name="Panel" type="Panel" parent="." unique_id=1623089415]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_evah6")
+
+[node name="Label" type="Label" parent="." unique_id=1656126968]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.21176471, 0.5882353, 1, 1)
+text = "99"
+horizontal_alignment = 1
+vertical_alignment = 1

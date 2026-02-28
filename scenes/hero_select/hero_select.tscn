@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://j27sjwwoq3d"]
+
+[ext_resource type="Script" uid="uid://bih08trdsio86" path="res://scenes/hero_select/hero_select.gd" id="1_t11r1"]
+[ext_resource type="Texture2D" uid="uid://bvrdesoc3knjw" path="res://art/G2aG_-oaIAAKqXH.jpg" id="2_gtfi1"]
+
+[sub_resource type="Theme" id="Theme_u3n2x"]
+
+[node name="HeroSelect" type="Control" unique_id=1670125055]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t11r1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1985445538]
+position = Vector2(958, 550)
+texture = ExtResource("2_gtfi1")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1649905468]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -542.0
+offset_top = -280.0
+offset_right = 542.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_u3n2x")
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer" unique_id=298734572]
+layout_mode = 2
+
+[node name="LeftPanel" type="ScrollContainer" parent="HBoxContainer/PanelContainer" unique_id=2089746056]
+custom_minimum_size = Vector2(308, 560)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="GridContainer" type="GridContainer" parent="HBoxContainer/PanelContainer/LeftPanel" unique_id=1156431358]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+columns = 3
+
+[node name="PanelContainer2" type="PanelContainer" parent="HBoxContainer" unique_id=1261071381]
+layout_mode = 2
+
+[node name="MiddlePanel" type="TextureRect" parent="HBoxContainer/PanelContainer2" unique_id=2086983973]
+layout_mode = 2
+
+[node name="PanelContainer3" type="PanelContainer" parent="HBoxContainer" unique_id=362482799]
+layout_mode = 2
+
+[node name="RightPanel" type="VBoxContainer" parent="HBoxContainer/PanelContainer3" unique_id=1265012457]
+custom_minimum_size = Vector2(308, 560)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeroName" type="Label" parent="HBoxContainer/PanelContainer3/RightPanel" unique_id=653250711]
+layout_mode = 2
+text = "bingo bongo"
+horizontal_alignment = 1
+
+[node name="DescriptionLabel" type="RichTextLabel" parent="HBoxContainer/PanelContainer3/RightPanel" unique_id=505749310]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+text = "bingo bongo is a dingo dongo"
+
+[node name="AbilityLabel" type="RichTextLabel" parent="HBoxContainer/PanelContainer3/RightPanel" unique_id=86338389]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 2
+text = "call him the nword"
+
+[node name="Control" type="Control" parent="." unique_id=1780143914]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -667.0
+offset_top = -293.0
+offset_bottom = 293.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Control" unique_id=1176804684]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -51.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/Panel" unique_id=1249976913]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.05972696
+anchor_bottom = 0.05972696
+offset_right = 840.0
+offset_bottom = 1240.0
+scale = Vector2(0.39871162, 0.39871162)
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="Control/Panel" unique_id=1616232696]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 0
+offset_left = 359.0
+offset_top = 486.0
+offset_right = 559.0
+offset_bottom = 586.0
+text = "START"

@@ -1,0 +1,16 @@
+{
+	"001": {
+		"name": "Ironclad",
+		"backstory": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec erat nulla, finibus ut lorem a, tristique vehicula justo. Nulla dignissim neque risus, sit amet volutpat erat rhoncus eget.",
+		"icon": "res://art/heroes/icon/001.jpg",
+		"splash": "res://art/heroes/splash/001.jpg",
+		"ability": {
+			"name": "Crushing Blow",
+			"description": "Sed ut mollis massa. Duis consequat fermentum cursus. Donec ultricies consequat dictum. Donec faucibus lectus in ex porttitor consequat. Sed quis ex consequat, luctus tortor ut, hendrerit massa.",
+		},
+		"passive": {
+			"name": "Crushing Blow",
+			"description": "Sed ut mollis massa. Duis consequat fermentum cursus. Donec ultricies consequat dictum. Donec faucibus lectus in ex porttitor consequat. Sed quis ex consequat, luctus tortor ut, hendrerit massa.",
+		}
+	}
+}

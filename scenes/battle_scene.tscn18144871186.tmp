@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://c6e26vri1sg5o"]
+
+[ext_resource type="Script" uid="uid://cvqsar7d7qkfc" path="res://scenes/battle_scene.gd" id="1_rca61"]
+[ext_resource type="Script" uid="uid://i4d7ll34be2o" path="res://scenes/hand.gd" id="2_8qdv8"]
+[ext_resource type="Script" uid="uid://d2l8uaoel5whd" path="res://addons/simple_cards/pile/card_pile.gd" id="2_pxwbd"]
+[ext_resource type="Script" uid="uid://b1s6x4iyt2pps" path="res://addons/simple_cards/hand/shape/premade_shapes/line_shape.gd" id="2_rca61"]
+[ext_resource type="Script" uid="uid://bisyk4bowdvsf" path="res://addons/simple_cards/deck/manager/card_deck_manager.gd" id="4_pxwbd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fw8re"]
+bg_color = Color(0.3764706, 0.31764707, 0.60784316, 1)
+border_width_left = 16
+border_width_top = 16
+border_width_right = 16
+border_width_bottom = 16
+border_color = Color(0.11764706, 0.1254902, 0.17254902, 1)
+
+[sub_resource type="Resource" id="Resource_8qdv8"]
+script = ExtResource("2_rca61")
+metadata/_custom_type_script = "uid://b1s6x4iyt2pps"
+
+[node name="BattleScene" type="Node2D" unique_id=1939214827]
+script = ExtResource("1_rca61")
+
+[node name="BGPanel" type="Panel" parent="." unique_id=518798017]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fw8re")
+
+[node name="ResourceContainer" type="HBoxContainer" parent="." unique_id=98202758]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 670.0
+offset_top = 784.0
+offset_right = 1261.0
+offset_bottom = 807.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 200
+
+[node name="HPBox" type="HBoxContainer" parent="ResourceContainer" unique_id=1054463793]
+layout_mode = 2
+
+[node name="HPLabel" type="Label" parent="ResourceContainer/HPBox" unique_id=1108570439]
+layout_mode = 2
+text = "HP"
+
+[node name="HPValue" type="Label" parent="ResourceContainer/HPBox" unique_id=2124887692]
+layout_mode = 2
+text = "999"
+
+[node name="ManaBox" type="HBoxContainer" parent="ResourceContainer" unique_id=1982705314]
+layout_mode = 2
+
+[node name="MPLabel" type="Label" parent="ResourceContainer/ManaBox" unique_id=1708441303]
+layout_mode = 2
+text = "MP"
+
+[node name="MPValue" type="Label" parent="ResourceContainer/ManaBox" unique_id=1243423663]
+layout_mode = 2
+text = "999"
+
+[node name="ShieldBox" type="HBoxContainer" parent="ResourceContainer" unique_id=2077889891]
+layout_mode = 2
+
+[node name="ShieldLabel" type="Label" parent="ResourceContainer/ShieldBox" unique_id=269224580]
+layout_mode = 2
+text = "Shield"
+
+[node name="ShieldValue" type="Label" parent="ResourceContainer/ShieldBox" unique_id=818425915]
+layout_mode = 2
+text = "999"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2103657388]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="DeckBtn" type="Button" parent="MarginContainer" unique_id=155513477]
+custom_minimum_size = Vector2(160, 224)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "Deck
+"
+
+[node name="Deck" type="Control" parent="MarginContainer/DeckBtn" unique_id=749046042]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_pxwbd")
+metadata/_custom_type_script = "uid://d2l8uaoel5whd"
+
+[node name="DiscardPileBtn" type="Button" parent="MarginContainer" unique_id=418523712]
+custom_minimum_size = Vector2(160, 224)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "Discard pile
+
+"
+
+[node name="DiscardPile" type="Control" parent="MarginContainer/DiscardPileBtn" unique_id=945373163]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_pxwbd")
+metadata/_custom_type_script = "uid://d2l8uaoel5whd"
+
+[node name="Hand" type="Control" parent="MarginContainer" unique_id=917680498]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+script = ExtResource("2_8qdv8")
+shape = SubResource("Resource_8qdv8")
+metadata/_custom_type_script = "uid://bbi8i6vef3f6y"
+
+[node name="CardDeckManager" type="Node" parent="." unique_id=1189460103]
+script = ExtResource("4_pxwbd")
+metadata/_custom_type_script = "uid://bisyk4bowdvsf"

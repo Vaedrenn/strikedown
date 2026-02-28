@@ -1,0 +1,26 @@
+{
+	"res://addons/simple_cards/card/card_layout/default_card_back_layout.tscn": {
+		"enabled": true,
+		"last_modified": 0.0,
+		"layout_id": "default_back",
+		"tags": []
+	},
+	"res://addons/simple_cards/card/card_layout/default_card_layout.tscn": {
+		"enabled": true,
+		"last_modified": 0.0,
+		"layout_id": "default",
+		"tags": []
+	},
+	"res://components/card/card_back.tscn": {
+		"enabled": true,
+		"last_modified": 1772085947,
+		"layout_id": "card_back",
+		"tags": []
+	},
+	"res://components/card/card_front.tscn": {
+		"enabled": true,
+		"last_modified": 1772258074,
+		"layout_id": "card_front",
+		"tags": []
+	}
+}

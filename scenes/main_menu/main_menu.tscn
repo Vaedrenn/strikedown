@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://ccbivktc4vwua"]
+
+[ext_resource type="Texture2D" uid="uid://bvrdesoc3knjw" path="res://art/G2aG_-oaIAAKqXH.jpg" id="1_0ebjn"]
+[ext_resource type="Script" uid="uid://jbc658onahbq" path="res://scenes/main_menu/menu_bg.gd" id="2_ob46e"]
+
+[sub_resource type="GDScript" id="GDScript_uqeha"]
+script/source = "class_name SceneChangeButton
+extends Button
+
+@export_file(\"*.tscn\") var target_scene_path : String
+func _ready():
+	# Automatically connect the button's own signal to its function
+	pressed.connect(_on_pressed)
+
+func _on_pressed():
+	if target_scene_path == \"\":
+		print(\"Warning: No target scene path set for this button.\")
+		return
+	
+	get_tree().change_scene_to_file(target_scene_path)
+"
+
+[node name="MainMenu" type="Control" unique_id=964384541]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MenuBg" type="Sprite2D" parent="." unique_id=1824261620]
+position = Vector2(987, 551)
+texture = ExtResource("1_0ebjn")
+script = ExtResource("2_ob46e")
+max_offset = 50.0
+
+[node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=1464651388]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -158.5
+offset_top = -244.0
+offset_right = 158.5
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ContinueBtn" type="Button" parent="ButtonContainer" unique_id=1612170715]
+layout_mode = 2
+text = "Continue"
+script = SubResource("GDScript_uqeha")
+metadata/_custom_type_script = "uid://bfitn1auc4l2r"
+
+[node name="NewGameBtn" type="Button" parent="ButtonContainer" unique_id=558020287]
+layout_mode = 2
+text = "New Game"
+script = SubResource("GDScript_uqeha")
+target_scene_path = "uid://jy0s85108t2d"
+metadata/_custom_type_script = "uid://bfitn1auc4l2r"
+
+[node name="ShopBtn" type="Button" parent="ButtonContainer" unique_id=145159580]
+layout_mode = 2
+text = "Shop"
+script = SubResource("GDScript_uqeha")
+metadata/_custom_type_script = "uid://bfitn1auc4l2r"
+
+[node name="CollectionBtn" type="Button" parent="ButtonContainer" unique_id=840836892]
+layout_mode = 2
+text = "Collection"
+script = SubResource("GDScript_uqeha")
+metadata/_custom_type_script = "uid://bfitn1auc4l2r"
+
+[node name="SettingsBtn" type="Button" parent="ButtonContainer" unique_id=573763639]
+layout_mode = 2
+text = "Settings"
+
+[node name="ExitBtn" type="Button" parent="ButtonContainer" unique_id=1209593461]
+layout_mode = 2
+text = "Exit"
+
+[node name="TitleLbl" type="Label" parent="." unique_id=2001813682]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -224.5
+offset_top = 158.0
+offset_right = 224.5
+offset_bottom = 295.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "UI MASTER 900,000"
