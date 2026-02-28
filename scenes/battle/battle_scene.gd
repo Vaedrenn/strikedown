@@ -13,8 +13,21 @@ extends Node2D
 func _ready() -> void:
 	CG.def_front_layout = LayoutID.CARD_FRONT
 	CG.def_back_layout = LayoutID.CARD_BACK
-#
-	card_deck_manager.setup()
+	
+	
+	var cards: Array[CardResource] = []
+	for i  in range(40):
+		var test_card = UnitCardResource.new()
+		test_card.atk = randi() % 10
+		test_card.hp = randi() % 10
+		test_card.cost = randi() % 10
+		test_card.face_image = get_random_image_from_folder("res://art/enemy/")
+		cards.append(test_card)
+		
+	var test_deck = CardDeck.new()
+	test_deck.cards = cards
+	
+	card_deck_manager.setup(test_deck,draw_pile)
 	deal()
 
 
@@ -35,7 +48,7 @@ func deal() -> void:
 		if pile_size > 0:
 			staggered_draw(draw_pile.draw_cards(pile_size))
 	
-		discard_pile.move_all_to(draw_pile)
+		#discard_pile.move_all_to(draw_pile)
 		draw_pile.shuffle()
 	
 		var new_pile_size := draw_pile.get_card_count()
@@ -50,6 +63,25 @@ func staggered_draw(cards: Array[Card], hand: CardHand = hand, use_it: bool = us
 			hand.add_card(card)
 			await get_tree().create_timer(.075).timeout
 	else: hand.add_cards(cards)
-	
+
+
+func get_random_image_from_folder(folder_path: String) -> Texture2D:
+	var dir = DirAccess.open(folder_path)
+	if dir == null:
+		return null
+
+	var images = []
+	dir.list_dir_begin()
+	var file_name = dir.get_next()
+	while file_name != "":
+		if not dir.current_is_dir() and file_name.ends_with(".png") or file_name.ends_with(".jpg"):
+			images.append(folder_path + "/" + file_name)
+		file_name = dir.get_next()
+	dir.list_dir_end()
+
+	if images.is_empty():
+		return null
+
+	return load(images[randi() % images.size()])
 	
 	

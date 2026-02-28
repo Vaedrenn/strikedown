@@ -7,9 +7,8 @@
 [ext_resource type="Script" uid="uid://bisyk4bowdvsf" path="res://addons/simple_cards/deck/manager/card_deck_manager.gd" id="4_pxwbd"]
 [ext_resource type="Script" uid="uid://ck5s4wqmwge8o" path="res://components/hand/player_hand.gd" id="5_7hnyd"]
 [ext_resource type="Script" uid="uid://c8315v58tr66b" path="res://addons/simple_cards/card/card_resource/card_resource.gd" id="7_3oc74"]
-[ext_resource type="Texture2D" uid="uid://coq3bib4l0qfn" path="res://art/480px-Npc_zoom_3040619000_02.png" id="7_ww1p6"]
-[ext_resource type="Script" uid="uid://cwh7uyakrhra8" path="res://components/card/unit/unit_script.gd" id="8_7hnyd"]
 [ext_resource type="Script" uid="uid://lhb5ry3o8icy" path="res://addons/simple_cards/deck/card_deck.gd" id="9_g72on"]
+[ext_resource type="PackedScene" uid="uid://c0jdj7uifg3e6" path="res://components/unit/mob/mob.tscn" id="11_dddu7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fw8re"]
 bg_color = Color(0.3764706, 0.31764707, 0.60784316, 1)
@@ -120,51 +119,8 @@ max_width = 1000.0
 card_spacing = 150.0
 metadata/_custom_type_script = "uid://b1s6x4iyt2pps"
 
-[sub_resource type="Resource" id="Resource_dddu7"]
-script = ExtResource("8_7hnyd")
-face_image = ExtResource("7_ww1p6")
-metadata/_custom_type_script = "uid://cwh7uyakrhra8"
-
-[sub_resource type="Resource" id="Resource_puhd7"]
-script = ExtResource("8_7hnyd")
-metadata/_custom_type_script = "uid://cwh7uyakrhra8"
-
-[sub_resource type="Resource" id="Resource_mpswg"]
-script = ExtResource("8_7hnyd")
-metadata/_custom_type_script = "uid://cwh7uyakrhra8"
-
-[sub_resource type="Resource" id="Resource_te27b"]
-script = ExtResource("8_7hnyd")
-metadata/_custom_type_script = "uid://cwh7uyakrhra8"
-
-[sub_resource type="Resource" id="Resource_7i1my"]
-script = ExtResource("8_7hnyd")
-metadata/_custom_type_script = "uid://cwh7uyakrhra8"
-
-[sub_resource type="Resource" id="Resource_7s01p"]
-script = ExtResource("8_7hnyd")
-metadata/_custom_type_script = "uid://cwh7uyakrhra8"
-
-[sub_resource type="Resource" id="Resource_tc5fe"]
-script = ExtResource("8_7hnyd")
-metadata/_custom_type_script = "uid://cwh7uyakrhra8"
-
-[sub_resource type="Resource" id="Resource_tpsmh"]
-script = ExtResource("8_7hnyd")
-metadata/_custom_type_script = "uid://cwh7uyakrhra8"
-
-[sub_resource type="Resource" id="Resource_43ebt"]
-script = ExtResource("8_7hnyd")
-metadata/_custom_type_script = "uid://cwh7uyakrhra8"
-
-[sub_resource type="Resource" id="Resource_mjiip"]
-script = ExtResource("8_7hnyd")
-metadata/_custom_type_script = "uid://cwh7uyakrhra8"
-
 [sub_resource type="Resource" id="Resource_cywj5"]
 script = ExtResource("9_g72on")
-deck_name = &"test"
-cards = Array[ExtResource("7_3oc74")]([SubResource("Resource_dddu7"), SubResource("Resource_puhd7"), SubResource("Resource_mpswg"), SubResource("Resource_te27b"), SubResource("Resource_7i1my"), SubResource("Resource_7s01p"), SubResource("Resource_tc5fe"), SubResource("Resource_tpsmh"), SubResource("Resource_43ebt"), SubResource("Resource_mjiip")])
 metadata/_custom_type_script = "uid://lhb5ry3o8icy"
 
 [node name="BattleScene" type="Node2D" unique_id=1939214827]
@@ -206,6 +162,15 @@ size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "Discard
 "
+
+[node name="DiscardPile" type="Control" parent="MarginContainer/DeckPiles/DiscardPileBtn" unique_id=1656620718]
+anchors_preset = 0
+offset_left = -1764.0
+offset_top = -708.0
+offset_right = -1724.0
+offset_bottom = -668.0
+script = ExtResource("2_pxwbd")
+metadata/_custom_type_script = "uid://d2l8uaoel5whd"
 
 [node name="DeckBtn" type="Button" parent="MarginContainer/DeckPiles" unique_id=155513477]
 custom_minimum_size = Vector2(120, 160)
@@ -283,6 +248,25 @@ script = ExtResource("5_7hnyd")
 shape = SubResource("Resource_7hnyd")
 max_hand_size = 7
 metadata/_custom_type_script = "uid://bbi8i6vef3f6y"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2139801225]
+anchors_preset = -1
+offset_left = 1059.0
+offset_top = 242.0
+offset_right = 1727.0
+offset_bottom = 613.0
+pivot_offset = Vector2(32, 78)
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="Mob" parent="HBoxContainer" unique_id=428243785 instance=ExtResource("11_dddu7")]
+layout_mode = 2
+
+[node name="Mob2" parent="HBoxContainer" unique_id=436541298 instance=ExtResource("11_dddu7")]
+layout_mode = 2
+
+[node name="Mob3" parent="HBoxContainer" unique_id=479363173 instance=ExtResource("11_dddu7")]
+layout_mode = 2
 
 [node name="CardDeckManager" type="Node" parent="." unique_id=1189460103 node_paths=PackedStringArray("starting_pile")]
 physics_interpolation_mode = 2
