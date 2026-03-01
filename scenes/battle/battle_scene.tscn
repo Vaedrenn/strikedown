@@ -2,16 +2,18 @@
 
 [ext_resource type="Script" uid="uid://bbi8i6vef3f6y" path="res://addons/simple_cards/hand/card_hand.gd" id="1_kinr6"]
 [ext_resource type="Script" uid="uid://cvqsar7d7qkfc" path="res://scenes/battle/battle_scene.gd" id="1_rca61"]
+[ext_resource type="Texture2D" uid="uid://c742axmr8fgvg" path="res://art/00094-4185464901.png" id="2_7hnyd"]
 [ext_resource type="Script" uid="uid://d2l8uaoel5whd" path="res://addons/simple_cards/pile/card_pile.gd" id="2_pxwbd"]
 [ext_resource type="Script" uid="uid://b1s6x4iyt2pps" path="res://addons/simple_cards/hand/shape/premade_shapes/line_shape.gd" id="2_rca61"]
 [ext_resource type="Script" uid="uid://bisyk4bowdvsf" path="res://addons/simple_cards/deck/manager/card_deck_manager.gd" id="4_pxwbd"]
 [ext_resource type="Script" uid="uid://ck5s4wqmwge8o" path="res://components/hand/player_hand.gd" id="5_7hnyd"]
 [ext_resource type="Script" uid="uid://c8315v58tr66b" path="res://addons/simple_cards/card/card_resource/card_resource.gd" id="7_3oc74"]
 [ext_resource type="Script" uid="uid://lhb5ry3o8icy" path="res://addons/simple_cards/deck/card_deck.gd" id="9_g72on"]
+[ext_resource type="PackedScene" uid="uid://ctr2usb28vpkl" path="res://components/unit/player/player.tscn" id="11_3511k"]
 [ext_resource type="PackedScene" uid="uid://c0jdj7uifg3e6" path="res://components/unit/mob/mob.tscn" id="11_dddu7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fw8re"]
-bg_color = Color(0.3764706, 0.31764707, 0.60784316, 1)
+bg_color = Color(0.3764706, 0.31764707, 0.60784316, 0)
 border_width_left = 18
 border_width_top = 18
 border_width_right = 18
@@ -125,6 +127,11 @@ metadata/_custom_type_script = "uid://lhb5ry3o8icy"
 
 [node name="BattleScene" type="Node2D" unique_id=1939214827]
 script = ExtResource("1_rca61")
+
+[node name="000944185464901" type="Sprite2D" parent="." unique_id=613583135]
+position = Vector2(894, 55.999992)
+scale = Vector2(2.5289063, 2.8964288)
+texture = ExtResource("2_7hnyd")
 
 [node name="BGPanel" type="Panel" parent="." unique_id=518798017]
 anchors_preset = 15
@@ -249,28 +256,33 @@ shape = SubResource("Resource_7hnyd")
 max_hand_size = 7
 metadata/_custom_type_script = "uid://bbi8i6vef3f6y"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2139801225]
-anchors_preset = -1
-offset_left = 1059.0
-offset_top = 242.0
-offset_right = 1727.0
-offset_bottom = 613.0
-pivot_offset = Vector2(32, 78)
-size_flags_horizontal = 8
-size_flags_vertical = 0
-
-[node name="Mob" parent="HBoxContainer" unique_id=428243785 instance=ExtResource("11_dddu7")]
-layout_mode = 2
-
-[node name="Mob2" parent="HBoxContainer" unique_id=436541298 instance=ExtResource("11_dddu7")]
-layout_mode = 2
-
-[node name="Mob3" parent="HBoxContainer" unique_id=479363173 instance=ExtResource("11_dddu7")]
-layout_mode = 2
-
 [node name="CardDeckManager" type="Node" parent="." unique_id=1189460103 node_paths=PackedStringArray("starting_pile")]
 physics_interpolation_mode = 2
 script = ExtResource("4_pxwbd")
 deck = SubResource("Resource_cywj5")
 starting_pile = NodePath("../MarginContainer/DeckPiles/DeckBtn/Deck")
 metadata/_custom_type_script = "uid://bisyk4bowdvsf"
+
+[node name="Mob" parent="." unique_id=1868022987 instance=ExtResource("11_dddu7")]
+offset_left = 1503.0
+offset_top = 397.0
+offset_right = 1703.0
+offset_bottom = 696.0
+
+[node name="Mob2" parent="." unique_id=541287588 instance=ExtResource("11_dddu7")]
+offset_left = 1257.0
+offset_top = 393.0
+offset_right = 1457.0
+offset_bottom = 692.0
+
+[node name="Mob3" parent="." unique_id=383156344 instance=ExtResource("11_dddu7")]
+offset_left = 999.0
+offset_top = 388.0
+offset_right = 1199.0
+offset_bottom = 687.0
+
+[node name="Player" parent="." unique_id=1177040291 instance=ExtResource("11_3511k")]
+offset_left = 230.0
+offset_top = 339.0
+offset_right = 481.0
+offset_bottom = 681.0

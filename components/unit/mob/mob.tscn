@@ -1,38 +1,19 @@
 [gd_scene format=3 uid="uid://c0jdj7uifg3e6"]
 
 [ext_resource type="Texture2D" uid="uid://dxm4tvdrfofep" path="res://art/enemy/False Priestess.png" id="1_fpby2"]
-[ext_resource type="PackedScene" uid="uid://dt7po5qaq0qox" path="res://components/card/stat_badge.tscn" id="2_dfv81"]
+[ext_resource type="PackedScene" uid="uid://uh1g134cngpi" path="res://components/unit/hp_bar.tscn" id="2_fpby2"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b2fym"]
-bg_color = Color(0.348348, 0.18498042, 0.3734415, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.26794276, 0.17071888, 0.13781139, 1)
-
-[node name="VBoxContainer" type="VBoxContainer" unique_id=1868022987]
-offset_right = 220.0
-offset_bottom = 371.0
+[node name="Mob" type="VBoxContainer" unique_id=1868022987]
+offset_right = 200.0
+offset_bottom = 280.0
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=124676618]
+custom_minimum_size = Vector2(200, 280)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 texture = ExtResource("1_fpby2")
+expand_mode = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=523029220]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_b2fym")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=363828287]
-layout_mode = 2
-theme_override_constants/separation = 50
-alignment = 1
-
-[node name="HPBadge" parent="PanelContainer/HBoxContainer" unique_id=1270939020 instance=ExtResource("2_dfv81")]
-layout_mode = 2
-
-[node name="AtkBadge" parent="PanelContainer/HBoxContainer" unique_id=918742282 instance=ExtResource("2_dfv81")]
-layout_mode = 2
-
-[node name="DefBadge" parent="PanelContainer/HBoxContainer" unique_id=1827252805 instance=ExtResource("2_dfv81")]
+[node name="ProgressBar" parent="." unique_id=1965979567 instance=ExtResource("2_fpby2")]
 layout_mode = 2
